@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindMeter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo-title">
+    <!-- Use image logo -->
+    <img src="assets/logo.png" alt="MindMeter Logo" id="mindmeter-logo" />
+    <h1 class="title">MindMeter</h1>
+  </div>
+
+  <div id="timer"></div>
+</header>
+
+
+
+
+<main>
+  <!-- Landing / Selection Screen -->
+  <section id="landing-section" class="fade-in">
+    <div class="landing-box">
+      <h2>Welcome to MindMeter</h2>
+      <p>Select <strong>any 3</strong> sections you’re interested in. We’ll generate a mixed-difficulty quiz from your choices.</p>
+
+      <div class="section-grid" id="section-grid">
+        <label class="section-card">
+          <input type="checkbox" value="current_affairs" />
+          <span>Current Affairs</span>
+        </label>
+        <label class="section-card">
+      <input type="checkbox" value="english" />
+        <span>English</span>
+        </label>
+
+        <label class="section-card">
+          <input type="checkbox" value="general_science" />
+          <span>General Science</span>
+        </label>
+        <label class="section-card">
+          <input type="checkbox" value="aptitude" />
+          <span>General Aptitude</span>
+        </label>
+        <label class="section-card">
+          <input type="checkbox" value="python" />
+          <span>Programming in Python</span>
+        </label>
+        <label class="section-card">
+          <input type="checkbox" value="java" />
+          <span>Programming in Java</span>
+        </label>
+        <label class="section-card">
+          <input type="checkbox" value="c_lang" />
+          <span>Programming in C</span>
+        </label>
+        <label class="section-card">
+          <input type="checkbox" value="web_dev" />
+          <span>Web Dev (HTML/CSS/JS)</span>
+        </label>
+      </div>
+
+      <p id="selection-hint" class="selection-hint">0 / 3 selected</p>
+
+      <ul style="text-align:left; margin:12px auto; max-width:560px;">
+  <li><strong>Total Questions: 30 -</strong> 10 from each of your 3 selected sections. Total time: 20 minutes.</li>
+ 
+</ul>
+  <div id="theme-selector">
+  <h3>Select Theme</h3>
+  <div class="themes">
+    <button class="theme-btn" data-theme="blue">Blue Ocean</button>
+    <button class="theme-btn" data-theme="purple">Purple Sunset</button>
+    <button class="theme-btn" data-theme="green">Emerald Green</button>
+    <button class="theme-btn" data-theme="orange">Orange Sunrise</button>
+    <button class="theme-btn" data-theme="gray">Gray Elegance</button>
+  </div>
+</div>
+
+
+
+      <button id="start-quiz" class="btn-primary" disabled>Generate & Start</button>
+    </div>
+  </section>
+
+  <!-- Loader -->
+  <!-- Loader -->
+<section id="loader" class="loader hidden" aria-live="polite">
+  <div class="loader-box">
+    <div class="spinner"></div>
+    <p id="loader-message" class="fade-text"></p>
+  </div>
+</section>
+
+
+  <!-- Quiz Section -->
+  <section id="quiz-section" class="fade-in" style="display:none;">
+    <div class="section-tabs" id="section-tabs">
+    <!-- Tabs will be injected here by JS -->
+      </div>
+
+
+    <div id="question-meta" class="info-block"></div>
+
+    <div id="question-container" class="animated-section">
+      <h3 id="question-number"></h3>
+      <div class="question-text"></div>
+      <ul class="answers"></ul>
+    </div>
+
+    <div class="btn-group">
+      <button id="mark-review" class="btn-outline">Mark for Review & Next</button>
+      <button id="clear-answer" class="btn-outline">Clear Response</button>
+      <button id="prev-question" class="btn-outline">&lt; Previous</button>
+      <button id="next-question" class="btn-primary">Next &gt;</button>
+    </div>
+    <button id="submit-quiz">Submit Quiz</button>
+  </section>
+
+  <!-- Palette -->
+  <aside id="question-palette" style="display:none;">
+    <h3>Question Palette</h3>
+    <div id="palette-buttons"></div>
+    <div class="legend">
+      <div><span class="color answered"></span>Answered</div>
+      <div><span class="color review"></span>Marked for Review</div>
+      <div><span class="color not-answered"></span>Not Answered</div>
+    </div>
+  </aside>
+
+  <!-- Report -->
+  <section id="report-section" style="display:none;" class="fade-in">
+    <h2>Final Report Summary</h2>
+    <div id="result-summary"></div>
+    <div class="rating-bars">
+      <div class="rating-block">
+        <h3>General Section Score</h3>
+        <div class="rating-bar-container">
+          <div id="bar-general" class="rating-bar"></div>
+          <span id="bar-general-label" class="bar-label"></span>
+        </div>
+      </div>
+
+      <div class="rating-block">
+        <h3>Programming Level</h3>
+        <div class="rating-bar-container">
+          <div id="bar-programming" class="rating-bar"></div>
+          <span id="bar-programming-label" class="bar-label"></span>
+        </div>
+      </div>
+
+      <div class="rating-block">
+        <h3>SelfScope Scores</h3>
+        <div class="score-row"><strong>IQ</strong>
+          <div class="rating-bar-container">
+            <div id="bar-iq" class="rating-bar"></div>
+            <span id="bar-iq-label" class="bar-label"></span>
+          </div>
+        </div>
+        <div class="score-row"><strong>Logic</strong>
+          <div class="rating-bar-container">
+            <div id="bar-logic" class="rating-bar"></div>
+            <span id="bar-logic-label" class="bar-label"></span>
+          </div>
+        </div>
+        <div class="score-row"><strong>Creativity</strong>
+          <div class="rating-bar-container">
+            <div id="bar-creativity" class="rating-bar"></div>
+            <span id="bar-creativity-label" class="bar-label"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="check-answers-btn" class="btn-outline">Check Answers</button>
+  </section>
+
+  <!-- Check Answers Section -->
+  <section id="check-answers-section" style="display:none;" class="fade-in">
+    <h2>Review Answers</h2>
+    <div id="answers-review"></div>
+    <button onclick="backToReport()" class="btn-primary">Back to Report</button>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
